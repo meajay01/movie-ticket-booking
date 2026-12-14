@@ -1,116 +1,233 @@
-/*:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* =========================
+   GLOBAL CSS
+========================= */
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  color: #222;
 }
 
 #root {
-  width: 1126px;
+  width: 100%;
+  min-height: 100vh;
+}
+
+img {
   max-width: 100%;
-  margin: 0 auto;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  background: #10111a;
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff4757;
+}
+
+/* =========================
+   HOME PAGE
+========================= */
+
+.home {
+  background: #10111a;
+  color: white;
+  min-height: calc(100vh - 70px);
+}
+
+.hero {
+  min-height: 420px;
+  padding: 80px 20px;
   text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #10111a,
+    #29203d,
+    #401c30
+  );
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.hero-tag {
+  color: #ff7585;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+.hero h1 {
+  font-size: clamp(30px, 5vw, 55px);
+  margin: 25px 0 15px;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.hero p {
+  font-size: 18px;
+  color: #cbd5e1;
+  line-height: 1.6;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}*/
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.primary-btn {
+  background: #e63946;
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #c92a38;
+}
+
+.secondary-btn {
+  border: 1px solid #64748b;
+  color: white;
+}
+
+.secondary-btn:hover {
+  background: #334155;
+}
+
+/* =========================
+   HOME FEATURES
+========================= */
+
+.features {
+  padding: 50px 6%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.features h2 {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 35px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  background: #1e2030;
+  border: 1px solid #303344;
+  padding: 25px 15px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #e63946;
+}
+
+.feature-card span {
+  font-size: 36px;
+}
+
+.feature-card h3 {
+  font-size: 18px;
+  margin: 15px 0 10px;
+}
+
+.feature-card p {
+  color: #aeb8ca;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.home-footer {
+  padding: 25px;
+  text-align: center;
+  color: #94a3b8;
+  border-top: 1px solid #303344;
+}
+
+/* =========================
+   MOVIES PAGE
+========================= */
 
 .movies-page {
+  width: 100%;
   padding: 40px;
   max-width: 1200px;
   margin: auto;
@@ -133,16 +250,21 @@ code {
 
 .movie-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(280px, 100%), 1fr)
+  );
   gap: 30px;
 }
 
 .movie-card {
+  min-width: 0;
   background: white;
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .movie-card:hover {
@@ -165,6 +287,7 @@ code {
 
 .movie-content {
   padding: 20px;
+  overflow-wrap: anywhere;
 }
 
 .movie-content h2 {
@@ -214,21 +337,12 @@ code {
   background: #444;
 }
 
-@media (max-width: 600px) {
-  .movies-page {
-    padding: 20px;
-  }
-
-  .movies-header h1 {
-    font-size: 28px;
-  }
-
-  .movie-poster {
-    height: 320px;
-  }
-}
+/* =========================
+   MOVIE DETAILS PAGE
+========================= */
 
 .details-page {
+  width: 100%;
   min-height: 80vh;
   padding: 50px 30px;
   display: flex;
@@ -240,7 +354,7 @@ code {
   width: 100%;
   max-width: 1050px;
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 380px minmax(0, 1fr);
   background: white;
   border-radius: 20px;
   overflow: hidden;
@@ -260,9 +374,11 @@ code {
 
 .details-content {
   padding: 50px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow-wrap: anywhere;
 }
 
 .details-label {
@@ -292,6 +408,7 @@ code {
 
 .details-info {
   display: flex;
+  flex-wrap: wrap;
   gap: 35px;
   margin-bottom: 35px;
 }
@@ -320,7 +437,7 @@ code {
   padding: 15px;
   border: none;
   border-radius: 10px;
-  background: #222;
+  background: #e63946;
   color: white;
   font-size: 18px;
   font-weight: bold;
@@ -329,7 +446,7 @@ code {
 }
 
 .book-btn:hover {
-  background: #444;
+  background: #c92a38;
   transform: translateY(-2px);
 }
 
@@ -349,39 +466,12 @@ code {
   background: #f5f5f5;
 }
 
-@media (max-width: 800px) {
-  .details-card {
-    grid-template-columns: 1fr;
-  }
+/* =========================
+   SEAT SELECTION PAGE
+========================= */
 
-  .details-poster {
-    height: 450px;
-  }
-
-  .details-content {
-    padding: 30px;
-  }
-
-  .details-content h1 {
-    font-size: 32px;
-  }
-
-  .details-info {
-    gap: 20px;
-  }
-}
-
-@media (max-width: 500px) {
-  .details-page {
-    padding: 20px;
-  }
-
-  .details-info {
-    flex-direction: column;
-    gap: 10px;
-  }
-}
 .seat-page {
+  width: 100%;
   max-width: 800px;
   margin: 40px auto;
   padding: 20px;
@@ -408,17 +498,23 @@ code {
 }
 
 .seat-area {
+  width: 100%;
   margin: 25px 0;
+  overflow-x: auto;
+  padding-bottom: 10px;
 }
 
 .seat-row {
   display: flex;
   justify-content: center;
+  width: max-content;
+  min-width: 100%;
   gap: 12px;
   margin: 12px 0;
 }
 
 .seat {
+  flex-shrink: 0;
   width: 55px;
   height: 45px;
   border: none;
@@ -439,6 +535,7 @@ code {
 .seat-info {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 25px;
   margin: 25px 0;
 }
@@ -468,6 +565,7 @@ code {
   margin-top: 30px;
   padding: 20px;
   border-top: 1px solid #ddd;
+  overflow-wrap: anywhere;
 }
 
 .booking-summary p {
@@ -478,16 +576,22 @@ code {
   padding: 12px 30px;
   border: none;
   border-radius: 6px;
-  background: #222;
+  background: #e63946;
   color: white;
   font-size: 16px;
   cursor: pointer;
 }
 
 .confirm-btn:hover {
-  background: #444;
+  background: #c92a38;
 }
+
+/* =========================
+   MY BOOKINGS PAGE
+========================= */
+
 .bookings-page {
+  width: 100%;
   max-width: 900px;
   margin: 40px auto;
   padding: 20px;
@@ -509,12 +613,15 @@ code {
   border: 1px solid #ddd;
   border-radius: 10px;
   padding: 22px;
+  overflow-wrap: anywhere;
 }
 
 .booking-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   border-bottom: 1px solid #eee;
   padding-bottom: 15px;
   margin-bottom: 15px;
@@ -549,7 +656,208 @@ code {
   color: #666;
 }
 
+/* =========================
+   TABLET RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .details-card {
+    grid-template-columns: 1fr;
+  }
+
+  .details-poster {
+    height: 450px;
+  }
+
+  .details-content {
+    padding: 30px;
+  }
+
+  .details-content h1 {
+    font-size: 32px;
+  }
+
+  .details-info {
+    gap: 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE DESIGN
+========================= */
+
 @media (max-width: 600px) {
+
+  /* Navbar */
+
+  .navbar {
+    flex-direction: column;
+    padding: 18px 12px;
+    gap: 15px;
+  }
+
+  .navbar-logo {
+    font-size: 23px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  /* Home */
+
+  .hero {
+    padding: 50px 15px;
+    min-height: 380px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .hero-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .hero-buttons {
+    width: 100%;
+    max-width: 320px;
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Features */
+
+  .features {
+    padding: 35px 15px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .features h2 {
+    font-size: 25px;
+  }
+
+  /* Movies */
+
+  .movies-page {
+    padding: 15px;
+  }
+
+  .movies-header h1 {
+    font-size: 28px;
+  }
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .movie-poster {
+    height: 320px;
+  }
+
+  .movie-content {
+    padding: 15px;
+  }
+
+  /* Movie Details */
+
+  .details-page {
+    padding: 15px;
+  }
+
+  .details-card {
+    grid-template-columns: 1fr;
+  }
+
+  .details-content {
+    padding: 20px;
+  }
+
+  .details-content h1 {
+    font-size: 28px;
+  }
+
+  .details-poster {
+    height: 350px;
+  }
+
+  .details-info {
+    gap: 15px;
+  }
+
+  .details-description {
+    font-size: 15px;
+  }
+
+  /* Seat Selection */
+
+  .seat-page {
+    margin: 15px auto;
+    padding: 10px;
+  }
+
+  .seat-page h1 {
+    font-size: 25px;
+  }
+
+  .screen {
+    width: 85%;
+  }
+
+  .seat-row {
+    gap: 5px;
+  }
+
+  .seat {
+    width: 36px;
+    height: 38px;
+    font-size: 12px;
+  }
+
+  .seat-info {
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .booking-summary {
+    padding: 15px;
+  }
+
+  .confirm-btn {
+    width: 100%;
+  }
+
+  /* My Bookings */
+
   .bookings-page {
     margin: 20px auto;
     padding: 15px;
@@ -557,10 +865,50 @@ code {
 
   .booking-header {
     align-items: flex-start;
+    flex-wrap: wrap;
     gap: 10px;
   }
 
   .booking-header h2 {
     font-size: 20px;
+  }
+
+  .booking-card {
+    padding: 15px;
+  }
+
+  .no-bookings {
+    padding: 25px 15px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE DEVICES
+========================= */
+
+@media (max-width: 360px) {
+  .navbar-logo {
+    font-size: 20px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .movie-poster {
+    height: 280px;
+  }
+
+  .details-poster {
+    height: 300px;
+  }
+
+  .seat {
+    width: 32px;
+    height: 35px;
   }
 }
