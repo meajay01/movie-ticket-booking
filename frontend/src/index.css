@@ -248,15 +248,35 @@ a {
   font-size: 17px;
 }
 
-.movie-grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(280px, 100%), 1fr)
-  );
-  gap: 30px;
+.movie-grid {.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 35px;
 }
 
+.movie-search {
+  width: 100%;
+  max-width: 500px;
+  padding: 15px 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+  color: #222;
+  font-size: 16px;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.movie-search:focus {
+  border-color: #e63946;
+}
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(280px, 100%), 1fr)
+  );
+  gap: 25px;
+}
 .movie-card {
   min-width: 0;
   background: white;
@@ -1171,4 +1191,30 @@ a {
   .auth-card h1 {
     font-size: 24px;
   }
+}
+/* MOVIE SEARCH BAR */
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 25px 0 35px;
+}
+
+.movie-search {
+  width: 100%;
+  max-width: 600px;
+  height: 50px;
+  padding: 12px 20px;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  background: white;
+  color: #222;
+  outline: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.movie-search:focus {
+  border-color: #e63946;
 }

@@ -1,17 +1,19 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 
 function Movies() {
   const [movies, setMovies] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     axios
       .get("https://movie-ticket-booking-4469.onrender.com/api/movies")
       .then((response) => {
-         console.log("Movies received:", response.data);
-           setMovies(response.data);
-       })
+        console.log("Movies received:", response.data);
+        setMovies(response.data);
+      })
       .catch((error) => {
         console.log("Error fetching movies:", error);
       });
@@ -23,16 +25,22 @@ function Movies() {
         <h1>Available Movies 🎬</h1>
         <p>Choose your favorite movie and book your seats.</p>
       </div>
-
+         <div className="search-container">
+         <input
+              type="text"
+                  className="movie-search"
+                  placeholder="🔍 Search movies..."
+                   value={search}
+                   onChange={(e) => setSearch(e.target.value)}
+            />
+           </div>
       <div className="movie-grid">
-        {movies.map((movie) => (
+       {movies.filter((movie) =>
+        movie.title.toLowerCase().includes(search.trim().toLowerCase())
+         ).map((movie) => (
           <div className="movie-card" key={movie._id}>
-            
             <div className="movie-poster">
-              <img
-                src={movie.poster}
-                alt={movie.title}
-              />
+              <img src={movie.poster} alt={movie.title} />
             </div>
 
             <div className="movie-content">
