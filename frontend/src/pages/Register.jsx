@@ -1,16 +1,27 @@
+
 import { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   const handleRegister = async (e) => {
     e.preventDefault();
 
+    setError("");
+    setSuccess("");
+    setLoading(true);
+
     try {
-      const response = await axios.post("https://movie-ticket-booking-4469.onrender.com/api/auth/register", 
+      const response = await axios.post(
+        "https://movie-ticket-booking-4469.onrender.com/api/auth/register",
         {
           name,
           email,
@@ -18,68 +29,121 @@ function Register() {
         }
       );
 
-      alert(response.data.message);
+      setSuccess(
+        response.data.message || "Registration successful! You can now login."
+      );
 
       setName("");
       setEmail("");
       setPassword("");
+
     } catch (error) {
-      console.log(error);
-      alert(
-        error.response?.data?.message || "Registration failed"
+      setError(
+        error.response?.data?.message || "Registration failed. Please try again."
       );
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h1>Register</h1>
+    <div className="auth-page">
+      <div className="auth-card">
 
-      <form onSubmit={handleRegister}>
-        <div>
-          <label>Name</label>
-          <br />
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Enter your name"
-            required
-          />
-        </div>
+        <div className="auth-icon">🎬</div>
 
-        <br />
+        <h1>Create Account</h1>
 
-        <div>
-          <label>Email</label>
-          <br />
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
-            required
-          />
-        </div>
+        <p className="auth-subtitle">
+          Join MovieBook and start booking your favorite movies.
+        </p>
 
-        <br />
+        {error && (
+          <div className="auth-error" role="alert">
+            {error}
+          </div>
+        )}
 
-        <div>
-          <label>Password</label>
-          <br />
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter password"
-            required
-          />
-        </div>
+        {success && (
+          <div className="auth-success" role="status">
+            {success}
+          </div>
+        )}
 
-        <br />
+        <form onSubmit={handleRegister} className="auth-form">
 
-        <button type="submit">Register</button>
-      </form>
+          <div className="auth-field">
+            <label htmlFor="register-name">Full Name</label>
+
+            <input
+              id="register-name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Enter your full name"
+              autoComplete="name"
+              required
+            />
+          </div>
+
+          <div className="auth-field">
+            <label htmlFor="register-email">Email Address</label>
+
+            <input
+              id="register-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your email"
+              autoComplete="email"
+              required
+            />
+          </div>
+
+          <div className="auth-field">
+            <label htmlFor="register-password">Password</label>
+
+            <div className="password-wrapper">
+              <input
+                id="register-password"
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Create a password"
+                autoComplete="new-password"
+                required
+              />
+
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="auth-btn"
+            disabled={loading}
+          >
+            {loading ? "Creating Account..." : "Create Account"}
+          </button>
+
+        </form>
+
+        <p className="auth-switch">
+          Already have an account?{" "}
+          <Link to="/login">Login</Link>
+        </p>
+
+        <Link to="/" className="auth-back">
+          ← Back to Home
+        </Link>
+
+      </div>
     </div>
   );
 }
